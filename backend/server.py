@@ -291,6 +291,7 @@ async def get_exercise(exercise_id: str):
     exercise = await db.exercises.find_one({"_id": ObjectId(exercise_id)})
     if not exercise:
         raise HTTPException(status_code=404, detail="Exercise not found")
+    exercise["_id"] = str(exercise["_id"])
     return Exercise(**exercise)
 
 # Workout routes
