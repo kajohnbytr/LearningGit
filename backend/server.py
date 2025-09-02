@@ -281,6 +281,9 @@ async def get_exercises(category: Optional[str] = None):
         query["category"] = category
     
     exercises = await db.exercises.find(query).to_list(100)
+    # Convert ObjectId to string for each exercise
+    for exercise in exercises:
+        exercise["_id"] = str(exercise["_id"])
     return [Exercise(**exercise) for exercise in exercises]
 
 @api_router.get("/exercises/{exercise_id}", response_model=Exercise)
