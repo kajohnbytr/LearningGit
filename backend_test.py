@@ -81,8 +81,8 @@ class FitnessAppTester:
                 await self.log_result("Get All Exercises", True, f"Retrieved {len(exercises)} exercises")
                 
                 if exercises:
-                    # Test get specific exercise
-                    exercise_id = exercises[0]["id"]
+                    # Test get specific exercise - use _id field
+                    exercise_id = exercises[0]["_id"]
                     response = await self.client.get(f"{API_BASE}/exercises/{exercise_id}")
                     if response.status_code == 200:
                         exercise = response.json()
