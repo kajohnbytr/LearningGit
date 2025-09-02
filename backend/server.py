@@ -306,6 +306,9 @@ async def get_workouts(current_user: User = Depends(require_auth), is_template: 
         query = {"$or": [{"is_template": True}, {"created_by": current_user.id}]}
     
     workouts = await db.workouts.find(query).to_list(100)
+    # Convert ObjectId to string for each workout
+    for workout in workouts:
+        workout["_id"] = str(workout["_id"])
     return [Workout(**workout) for workout in workouts]
 
 @api_router.post("/workouts", response_model=Workout)
