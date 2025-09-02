@@ -328,6 +328,7 @@ async def get_workout(workout_id: str):
     workout = await db.workouts.find_one({"_id": ObjectId(workout_id)})
     if not workout:
         raise HTTPException(status_code=404, detail="Workout not found")
+    workout["_id"] = str(workout["_id"])
     return Workout(**workout)
 
 # Workout Session routes
